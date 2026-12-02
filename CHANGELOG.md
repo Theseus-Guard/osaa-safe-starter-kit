@@ -6,7 +6,17 @@ Every release entry states the **SAFE compatibility baseline**: the SAFE version
 
 ## Unreleased
 
-Changes after 0.3.1 go here.
+Changes after 0.3.2 go here.
+
+## 0.3.2 - 2026-12-02
+
+**SAFE compatibility baseline:** SAFE v1.0 (2026-10-21), wg-safe commit `08c0d6a11163d10ac878a15dc9f53b5b322fd7cb`. Same baseline as 0.3.1.
+
+This patch release fixes Dependabot advisories in the frontend and website dependencies. It has no API or schema change.
+
+### Security
+- The frontend and website dependency `minimatch` is updated from 11.0.3 to 11.0.10, which fixes advisories about quadratic compile time and memory exhaustion (Dependabot alerts 13, 14 and 15).
+- The website dependencies `cross-spawn`, `http-proxy-middleware`, `terser` and `ws` are updated to patched versions, and `websocket-driver` is pinned to 0.8.3 for the documentation dev server.
 
 ## 0.3.1 - 2026-11-15
 
