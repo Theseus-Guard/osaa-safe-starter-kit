@@ -6,7 +6,16 @@ Every release entry states the **SAFE compatibility baseline**: the SAFE version
 
 ## Unreleased
 
-Changes after 0.3.2 go here.
+Changes after 0.3.3 go here.
+
+## 0.3.3 - 2026-12-02
+
+**SAFE compatibility baseline:** SAFE v1.0 (2026-10-21), wg-safe commit `08c0d6a11163d10ac878a15dc9f53b5b322fd7cb`. Same baseline as 0.3.2.
+
+This patch release fixes a critical Dependabot advisory in the frontend. It has no API or schema change.
+
+### Security
+- The frontend development dependency `cross-spawn` is pinned to 7.1.x through an npm override, which fixes a critical advisory about command injection on Windows when spawning batch files (GHSA-ghv9-86vm-4v8m, Dependabot alert 16).
 
 ## 0.3.2 - 2026-12-02
 
