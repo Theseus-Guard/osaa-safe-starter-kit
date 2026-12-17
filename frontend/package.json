@@ -1,6 +1,6 @@
 {
   "name": "safe-starter-kit-frontend",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

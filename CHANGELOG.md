@@ -6,7 +6,18 @@ Every release entry states the **SAFE compatibility baseline**: the SAFE version
 
 ## Unreleased
 
-Changes after 0.3.3 go here.
+Changes after 0.3.4 go here.
+
+## 0.3.4 - 2026-12-17
+
+**SAFE compatibility baseline:** SAFE v1.0 (2026-10-21), wg-safe commit `08c0d6a11163d10ac878a15dc9f53b5b322fd7cb`. Same baseline as 0.3.3.
+
+This patch release fixes a critical and several moderate Dependabot advisories in the frontend and website dependencies. It has no API or schema change.
+
+### Security
+- The frontend dependency `vite` is updated from 8.3.5 to 8.4.4, which fixes a critical advisory about remote code execution through the network-exposed development server (Dependabot alert 20).
+- The website transitive dependency `css-what` is pinned to 8.1.0 through an npm override, which fixes advisories about call stack overflow on deeply nested selectors and about unescaped structural delimiters in re-emitted selectors (Dependabot alerts 17, 18 and 19).
+- The frontend and website dependency `semver` is updated to a patched release, which fixes a regular expression denial of service in range parsing (GHSA-rfgr-cjwv-66j6).
 
 ## 0.3.3 - 2026-12-02
 
