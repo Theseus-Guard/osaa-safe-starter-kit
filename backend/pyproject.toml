@@ -1,6 +1,6 @@
 [project]
 name = "safe-starter-kit"
-version = "0.3.4"
+version = "0.3.5"
 description = "SAFE-Starter-Kit backend skeleton"
 requires-python = ">=3.13"
 dependencies = [

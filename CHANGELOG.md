@@ -6,7 +6,17 @@ Every release entry states the **SAFE compatibility baseline**: the SAFE version
 
 ## Unreleased
 
-Changes after 0.3.4 go here.
+Changes after 0.3.5 go here.
+
+## 0.3.5 - 2026-12-23
+
+**SAFE compatibility baseline:** SAFE v1.0 (2026-10-21), wg-safe commit `08c0d6a11163d10ac878a15dc9f53b5b322fd7cb`. Same baseline as 0.3.4.
+
+This patch release fixes a high and two moderate Dependabot advisories in the website and frontend dependencies. It has no API or schema change.
+
+### Security
+- The website transitive dependency `parse5` is updated from 7.3.0 to 8.1.1 through an npm override, which fixes a high-severity advisory about a denial of service through incorrect low-surrogate pairing (GHSA-wp8c-jm64-5g84, Dependabot alert 21).
+- The frontend and website dependency `postcss-selector-parser` is pinned to 7.1.8 or later through an npm override, which fixes a moderate advisory about quadratic complexity in selector parsing that allows CPU exhaustion (GHSA-67xj-gfww-g738, Dependabot alerts 22 and 23).
 
 ## 0.3.4 - 2026-12-17
 
