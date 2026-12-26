@@ -6,7 +6,21 @@ Every release entry states the **SAFE compatibility baseline**: the SAFE version
 
 ## Unreleased
 
-Changes after 0.3.5 go here.
+Changes after 0.3.6 go here.
+
+## 0.3.6 - 2026-12-26
+
+**SAFE compatibility baseline:** SAFE v1.0 (2026-10-21), wg-safe commit `08c0d6a11163d10ac878a15dc9f53b5b322fd7cb`. Same baseline as 0.3.5.
+
+This patch release fixes seven Dependabot advisories in the website and frontend dependencies. It has no API or schema change.
+
+### Security
+- The website transitive dependency `domutils` is pinned to 4.1.0 or later through an npm override, which fixes four moderate and two high-severity advisories about excessive CPU use, call stack overflow and quadratic behaviour on deeply nested or wide documents (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj and GHSA-pvqx-4ghw-x6gp, Dependabot alerts 25 to 30).
+- The website transitive dependency `css-select` is pinned to 7.0.0 or later through an npm override, because the older `css-select` releases read the `isTag` and `getFeed` re-exports that `domutils` 4 removed, which broke the `pretty-error` and `renderkid` chains at runtime.
+- The frontend transitive dependency `parse5` is pinned to 8.1.1 or later through an npm override, which fixes a high-severity advisory about a denial of service through incorrect low-surrogate pairing (GHSA-wp8c-jm64-5g84). The 0.3.5 release pinned the same package in the website only.
+
+### Known issue
+- The blog plugin's `cheerio` still resolves to a `css-select` that no longer works with `domutils` 4. The blog plugin is disabled in the website configuration (`blog: false`), so the documentation build does not use it.
 
 ## 0.3.5 - 2026-12-23
 
