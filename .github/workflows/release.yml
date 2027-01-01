@@ -1,7 +1,9 @@
 name: Release on tag
 
 # A pushed version tag (v0.2.1, v0.2.2, ...) becomes a GitHub release. The notes are the matching section of
-# CHANGELOG.md. The job fails when the section is missing or the backend version does not match the tag.
+# CHANGELOG.md. The job fails when the section is missing or the backend version does not match the tag. A release
+# that already exists for the tag keeps its URL and assets; its notes are refreshed from CHANGELOG.md, so a moved
+# tag or a late changelog edit does not leave the release describing other content.
 on:
   push:
     tags:
@@ -15,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Create the release from the changelog
+      - name: Create or update the release from the changelog
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
@@ -29,11 +31,6 @@ jobs:
             exit 1
           fi
 
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "release $TAG already exists"
-            exit 0
-          fi
-
           notes=$(awk -v v="$version" '
             index($0, "## " v " ") == 1 || $0 == "## " v { found = 1; next }
             found && /^## / { exit }
@@ -42,6 +39,17 @@ jobs:
           if [ -z "$(printf '%s' "$notes" | tr -d '[:space:]')" ]; then
             echo "CHANGELOG.md has no section for $version" >&2
             exit 1
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            current=$(gh release view "$TAG" --json body -q .body)
+            if [ "$current" = "$notes" ]; then
+              echo "release $TAG already has the notes from CHANGELOG.md"
+            else
+              printf '%s\n' "$notes" | gh release edit "$TAG" --notes-file -
+              echo "updated the notes of release $TAG from CHANGELOG.md"
+            fi
+            exit 0
           fi
 
           printf '%s\n' "$notes" | gh release create "$TAG" --title "$TAG" --verify-tag --notes-file -
