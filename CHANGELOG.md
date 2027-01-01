@@ -6,7 +6,21 @@ Every release entry states the **SAFE compatibility baseline**: the SAFE version
 
 ## Unreleased
 
-Changes after 0.3.6 go here.
+Changes after 0.3.7 go here.
+
+## 0.3.7 - 2027-01-01
+
+**SAFE compatibility baseline:** SAFE v1.0 (2026-10-21), wg-safe commit `08c0d6a11163d10ac878a15dc9f53b5b322fd7cb`. Same baseline as 0.3.6.
+
+This patch release fixes the Dependabot advisories in the website and frontend dependencies that were still open after 0.3.6. It has no API or schema change.
+
+### Security
+- The website's HTML minification now uses `html-minifier` 5.8.8 instead of `html-minifier-terser`, which has no patched release. `html-minifier-terser` 8.0.0 and earlier are affected by eight advisories about cross-site scripting, template injection and denial of service (GHSA-rhj3-8v7v-9x9v, GHSA-8hjf-fpv2-qp3w, GHSA-64vc-xmc6-68xc, GHSA-w94h-pxwq-2r67, GHSA-8qm5-hj8f-2jcg, GHSA-fqqw-8w82-9whr, GHSA-xj2w-hgmw-33h3 and GHSA-xwg2-h89f-j6f4, Dependabot alerts 41 to 47 and 50). `html-minifier` is the maintained successor that carries the fixes. Because Docusaurus and `html-webpack-plugin` load the minifier with CommonJS `require` and `html-minifier` 5 is ESM only, `website/vendor/html-minifier-terser` is a small bridge package that maps the options Docusaurus passes and calls `html-minifier`. An npm override points the `html-minifier-terser` name at it.
+- The website and frontend dependency `minimatch` is raised to 11.0.25 or later through the npm overrides of both packages, which fixes advisories about superlinear compile time and memory retention (GHSA-p9q2-3w37-w9wr, GHSA-69rp-mmxg-f33g, GHSA-x3pc-7mcg-p4r2, GHSA-49wm-jrhm-7jr8 and GHSA-2mvf-44v5-7m6v). The website lockfile now resolves `minimatch` 11.0.33 and the frontend lockfile 11.0.33 with `@isaacs/nonrecursive-glob-match` 1.1.15, which fixes the advisory about the DFA cache eviction bypass in that package as well (GHSA-69rp-mmxg-f33g).
+- The website transitive dependencies `ws` and `js-yaml` are updated to their patched releases, which fixes a high-severity advisory about resource consumption in `js-yaml` (GHSA-2xrw-5p2q-h55j) and five high-severity denial of service advisories in `ws` (GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w and GHSA-25qv-j4h4-x525).
+
+### Known issue
+- The blog plugin's `cheerio` still resolves to a `css-select` that no longer works with `domutils` 4. The blog plugin is disabled in the website configuration (`blog: false`), so the documentation build does not use it.
 
 ## 0.3.6 - 2026-12-26
 

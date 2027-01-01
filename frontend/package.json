@@ -1,6 +1,6 @@
 {
   "name": "safe-starter-kit-frontend",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -41,7 +41,7 @@
   },
   "private": true,
   "overrides": {
-    "minimatch": "^11.0.1",
+    "minimatch": "^11.0.25",
     "cross-spawn": "^7.1.0",
     "postcss-selector-parser": "^7.1.8",
     "parse5": "^8.1.1"

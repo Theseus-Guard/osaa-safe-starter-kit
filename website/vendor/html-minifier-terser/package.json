@@ -1,0 +1,7 @@
+{
+  "name": "html-minifier-terser",
+  "version": "5.8.8",
+  "private": true,
+  "description": "CommonJS bridge to html-minifier, the maintained successor of html-minifier-terser.",
+  "main": "index.cjs"
+}
