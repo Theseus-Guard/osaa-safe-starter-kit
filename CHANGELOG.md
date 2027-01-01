@@ -19,6 +19,9 @@ This patch release fixes the Dependabot advisories in the website and frontend d
 - The website and frontend dependency `minimatch` is raised to 11.0.25 or later through the npm overrides of both packages, which fixes advisories about superlinear compile time and memory retention (GHSA-p9q2-3w37-w9wr, GHSA-69rp-mmxg-f33g, GHSA-x3pc-7mcg-p4r2, GHSA-49wm-jrhm-7jr8 and GHSA-2mvf-44v5-7m6v). The website lockfile now resolves `minimatch` 11.0.33 and the frontend lockfile 11.0.33 with `@isaacs/nonrecursive-glob-match` 1.1.15, which fixes the advisory about the DFA cache eviction bypass in that package as well (GHSA-69rp-mmxg-f33g).
 - The website transitive dependencies `ws` and `js-yaml` are updated to their patched releases, which fixes a high-severity advisory about resource consumption in `js-yaml` (GHSA-2xrw-5p2q-h55j) and five high-severity denial of service advisories in `ws` (GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w and GHSA-25qv-j4h4-x525).
 
+### Fixed
+- The documentation site build failed under npm 10, the npm that ships with Node 22 in CI, with `Cannot find module 'html-minifier-terser'`. npm 10 resolved the `file:` override for the bridge relative to the dependent package, so the lockfile held empty `vendor` entries and `npm ci` left a dangling symlink. The lockfile now records the bridge as a local package, the bridge is named `html-minifier-terser-bridge` so the audit does not report it under the vulnerable package name, and `website/.npmrc` sets `install-links=true` so the bridge is copied into `node_modules`. The build was verified with npm 10.9.4.
+
 ### Known issue
 - The blog plugin's `cheerio` still resolves to a `css-select` that no longer works with `domutils` 4. The blog plugin is disabled in the website configuration (`blog: false`), so the documentation build does not use it.
 
